@@ -5,6 +5,7 @@ This repository includes [.github.example/workflows/build.yml](/.github.example/
 - [Build Repository](#build-repository)
 - [Workflow](#workflow)
 - [decomp.dev](#decompdev)
+- [When the workflow runs](#when-the-workflow-runs)
 
 ## Build Repository
 
@@ -35,7 +36,7 @@ This repository will be used to build and store the CI build container.
 
 4. Commit and push the changes to your repository.
 
-If everything is set up correctly, the workflow will build all versions on every push or pull request.
+If everything is set up correctly, the workflow will build all versions on every pull request and on every push to `main` or `master`.
 
 ## decomp.dev
 
@@ -44,3 +45,11 @@ Once the build workflow is running on the main branch, you can add your game to 
 Visit <https://decomp.dev/manage/new>, select your GitHub repository and fill out the required fields.
 
 If you have questions or issues, try asking in the [GC/Wii Decompilation Discord](https://discord.gg/hKx3FJJgrV) #decomp.dev channel.
+
+## When the workflow runs
+
+The workflow runs once for each push to a pull request, and once more when the pull request is merged into `main` or `master`. It can also be started by hand from the Actions tab.
+
+Pushes to other branches don't start a run until a pull request is opened for them. If your default branch has a name other than `main` or `master`, change the `branches:` list in `build.yml`.
+
+When a pull request gets a new push, the older run for it is cancelled. Runs on `main` and `master` are never cancelled, so each merge gets a complete build and progress report.
