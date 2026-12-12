@@ -9,10 +9,15 @@ dependencies = [
 ]
 
 [dependency-groups]
-# Formatting and linting for the Python scripts.
+# Formatting and linting: black and flake8 for the Python scripts,
+# clang-format and cppcheck for the C/C++ sources (tools/lint.py).
+# clang-format is pinned exactly: other versions, even minor ones, can format
+# the same code differently. When upgrading, reformat the tree in the same commit.
 dev = [
     "black>=24",
     "flake8>=7",
+    "clang-format==23.1.5",
+    "cppcheck>=1.5.3",
 ]
 
 [tool.uv]
@@ -20,3 +25,15 @@ dev = [
 package = false
 default-groups = ["dev"]
 
+# Settings for tools/lint.py. Every key is optional; defaults shown.
+# See docs/formatting.md.
+[tool.lint]
+# paths = ["src", "include"]
+# Skip third-party code you want to keep as is, e.g. "include/dolphin".
+# exclude = []
+# include_dirs = ["include"]
+# c_std = "c89"
+# cxx_std = "c++03"
+# defines = ["__MWERKS__", "__PPCGEKKO__"]
+# enable = ["warning", "portability"]
+# cppcheck_args = []

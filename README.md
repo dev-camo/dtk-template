@@ -13,6 +13,7 @@ Documentation
 - [Native compilers and mwcc-tools](docs/mwcc_tools.md)
 - [`symbols.txt`](docs/symbols.md)
 - [`splits.txt`](docs/splits.md)
+- [Formatting and linting](docs/formatting.md)
 - [GitHub Actions](docs/github_actions.md)
 
 General:

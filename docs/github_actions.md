@@ -1,11 +1,17 @@
 # GitHub Actions
 
-This repository includes [.github.example/workflows/build.yml](/.github.example/workflows/build.yml) as an example CI workflow. To use it for your project, follow the setup instructions below.
+This repository includes two example CI workflows in [.github.example/workflows](/.github.example/workflows):
+
+- [build.yml](/.github.example/workflows/build.yml) builds every game version and uploads the progress report. It needs a private build container holding the game files.
+- [lint.yml](/.github.example/workflows/lint.yml) checks C/C++ formatting and runs cppcheck. It needs no game files.
+
+To use them for your project, follow the setup instructions below.
 
 - [Build Repository](#build-repository)
 - [Workflow](#workflow)
 - [decomp.dev](#decompdev)
-- [When the workflow runs](#when-the-workflow-runs)
+- [Lint workflow](#lint-workflow)
+- [When the workflows run](#when-the-workflows-run)
 
 ## Build Repository
 
@@ -48,10 +54,18 @@ Visit <https://decomp.dev/manage/new>, select your GitHub repository and fill ou
 
 If you have questions or issues, try asking in the [GC/Wii Decompilation Discord](https://discord.gg/hKx3FJJgrV) #decomp.dev channel.
 
-## When the workflow runs
+## Lint workflow
 
-The workflow runs once for each push to a pull request, and once more when the pull request is merged into `main` or `master`. It can also be started by hand from the Actions tab.
+`lint.yml` runs `uv run tools/lint.py` on GitHub's standard Ubuntu runner, so it works as soon as `.github.example` is renamed. It fails if a file isn't formatted to match `.clang-format` or if cppcheck reports a problem. See [Formatting and linting](formatting.md) for the style, the settings, and how to fix or suppress a failure.
 
-Pushes to other branches don't start a run until a pull request is opened for them. If your default branch has a name other than `main` or `master`, change the `branches:` list in `build.yml`.
+It installs only the `dev` dependency group (`uv sync --locked --only-group dev`), so clang-format and cppcheck run at the versions in `uv.lock`, the same ones `uv sync` installs locally.
+
+To stop pull requests from merging while the check fails, add the "C/C++ format and lint" job as a required status check in a branch protection rule for your main branch.
+
+## When the workflows run
+
+Both workflows run once for each push to a pull request, and once more when the pull request is merged into `main` or `master`. They can also be started by hand from the Actions tab.
+
+Pushes to other branches don't start a run until a pull request is opened for them. If your default branch has a name other than `main` or `master`, change the `branches:` list in both files.
 
 When a pull request gets a new push, the older run for it is cancelled. Runs on `main` and `master` are never cancelled, so each merge gets a complete build and progress report.

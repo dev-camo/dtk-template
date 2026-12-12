@@ -1,0 +1,75 @@
+# C/C++ formatting rules, checked by `uv run tools/lint.py` and CI.
+#
+# The style follows early-2000s console/PC studio code: Allman braces,
+# tab indentation shown 4 wide, no indented case labels or namespaces, and
+# C++98/03 output, so nested templates keep the `> >` spacing that pre-C++11
+# compilers need.
+#
+# clang-format is pinned in uv.lock. A newer major version can format
+# differently, so reformat the whole tree in the same commit that upgrades it.
+---
+Language: Cpp
+BasedOnStyle: LLVM
+
+# Pre-C++11: write `std::vector<std::vector<int> >`, never `>>`.
+Standard: c++03
+
+# Indentation: tabs, shown 4 wide. Alignment after the indent uses spaces.
+UseTab: ForIndentation
+IndentWidth: 4
+TabWidth: 4
+ContinuationIndentWidth: 4
+ColumnLimit: 100
+AccessModifierOffset: -4
+IndentCaseLabels: false
+IndentGotoLabels: false
+IndentPPDirectives: None
+NamespaceIndentation: None
+IndentExternBlock: NoIndent
+
+# Braces on their own line for everything (Allman).
+BreakBeforeBraces: Allman
+AllowShortBlocksOnASingleLine: Never
+AllowShortCaseLabelsOnASingleLine: false
+AllowShortEnumsOnASingleLine: false
+AllowShortFunctionsOnASingleLine: Inline
+AllowShortIfStatementsOnASingleLine: Never
+AllowShortLoopsOnASingleLine: false
+AlwaysBreakTemplateDeclarations: Yes
+BreakConstructorInitializers: BeforeColon
+PackConstructorInitializers: Never
+BreakInheritanceList: BeforeColon
+
+# Declarations: `char* p`, `int& r`.
+PointerAlignment: Left
+DerivePointerAlignment: false
+SpaceAfterCStyleCast: false
+SpaceBeforeParens: ControlStatements
+SpacesInParens: Never
+Cpp11BracedListStyle: false
+
+# Line up runs of declarations, assignments, macros and trailing comments.
+AlignConsecutiveMacros: Consecutive
+AlignConsecutiveAssignments: None
+AlignConsecutiveDeclarations: None
+AlignTrailingComments:
+  Kind: Always
+  OverEmptyLines: 0
+AlignEscapedNewlines: Left
+AlignOperands: Align
+
+# Keep #include order as written. Decompiled code often depends on it
+# (headers that are not self-contained, or order that affects matching).
+SortIncludes: Never
+IncludeBlocks: Preserve
+
+# Keep up to 2 blank lines between blocks, none at the start of a block.
+MaxEmptyLinesToKeep: 2
+KeepEmptyLines:
+  AtStartOfBlock: false
+  AtStartOfFile: false
+
+# Leave comments alone: wrapping can mangle address/offset annotations.
+ReflowComments: false
+FixNamespaceComments: true
+InsertNewlineAtEOF: true

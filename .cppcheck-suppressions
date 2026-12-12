@@ -1,0 +1,36 @@
+# Project-wide cppcheck suppressions, read by tools/lint.py.
+# One per line: <id>[:<file>[:<line>]]. Globs work in the file part.
+# Prefer an inline `// cppcheck-suppress <id>` above the line where you can,
+# especially for bugs in the original game that must be kept to match.
+
+# Class layout and constructors must match the original binary. Members can't
+# be added or initialized just to satisfy a checker.
+uninitMemberVar
+uninitDerivedMemberVar
+duplInheritedMember
+noCopyConstructor
+noOperatorEq
+noDestructor
+operatorEqVarError
+
+# C-style casts, punned pointers and fixed hardware addresses are normal here.
+dangerousTypeCast
+invalidPointerCast
+intToPointerCast
+
+# `(void)0` from disabled assert/debug macros.
+constStatement
+
+# Matched code sometimes falls off the end of a non-void function, and asm
+# functions return through registers.
+missingReturn
+
+# cppcheck can't parse every compiler extension and macro trick. Report these
+# as setup problems with --enable=information instead of failing the check.
+syntaxError
+unknownMacro
+internalAstError
+preprocessorErrorDirective
+
+# The same name can be defined per game version or per module.
+ctuOneDefinitionRuleViolation

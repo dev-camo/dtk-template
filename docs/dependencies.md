@@ -55,6 +55,6 @@ Prefix commands with `uv run` to use the environment, as in `uv run configure.py
 | Group | Packages | Used for |
 | --- | --- | --- |
 | (default) | `ninja` | Configuring and building |
-| `dev` | `black`, `flake8` | Formatting and linting the Python scripts |
+| `dev` | `black`, `flake8`, `clang-format`, `cppcheck` | Formatting and linting the Python scripts and the [C/C++ sources](formatting.md) |
 
-`uv sync` installs both. `uv sync --no-default-groups` installs only what the build needs, which is what the [build workflow](github_actions.md) does.
+`uv sync` installs both. `uv sync --no-default-groups` installs only what the build needs, which is what the [build workflow](github_actions.md) does. The lint workflow installs only `dev`.
