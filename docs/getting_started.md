@@ -58,6 +58,8 @@ If the game has an `.elf` file that _doesn't_ match the DOL, the info will still
 
 After the initial analysis, `symbols.txt` and `splits.txt` will be generated. These files can be modified to adjust symbols and split points.
 
+Two helper scripts are useful from here on. [`tools/decomp.py`](m2c.md) prints an m2c draft of a function, and [`tools/ghidra_dtk.py`](ghidra.md) loads the DOL and `symbols.txt` into a Ghidra project for decompiling and cross-referencing.
+
 If the game uses C++ exceptions, it's required to set up a split for the `__init_cpp_exceptions.cpp` file. This differs between linker versions.
 
 Often indicated by the following error:

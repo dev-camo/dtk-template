@@ -56,5 +56,11 @@ Prefix commands with `uv run` to use the environment, as in `uv run configure.py
 | --- | --- | --- |
 | (default) | `ninja` | Configuring and building |
 | `dev` | `black`, `flake8`, `clang-format`, `cppcheck` | Formatting and linting the Python scripts and the [C/C++ sources](formatting.md) |
+| `decomp` | `m2c`, `pyghidra` | [`tools/decomp.py`](m2c.md) and [`tools/ghidra_dtk.py`](ghidra.md) |
 
-`uv sync` installs both. `uv sync --no-default-groups` installs only what the build needs, which is what the [build workflow](github_actions.md) does. The lint workflow installs only `dev`.
+`uv sync` installs all three. `uv sync --no-default-groups` installs only what the build needs, which is what the [build workflow](github_actions.md) does. The lint workflow installs only `dev`.
+
+Ghidra (optional)
+-----------------
+
+The [Ghidra helpers](ghidra.md) need a local Ghidra install, version 12.0 or newer, and the JDK that release asks for. Nothing else in the project uses Ghidra.

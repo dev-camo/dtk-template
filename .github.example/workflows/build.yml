@@ -61,7 +61,7 @@ jobs:
         restore-keys: ${{ runner.os }}-${{ matrix.version }}-
 
     # Install the locked build dependencies.
-    # The dev tools are not needed in CI.
+    # The m2c and Ghidra helpers are not needed in CI.
     - name: Set up Python environment
       run: uv sync --locked --no-default-groups
 

@@ -85,3 +85,27 @@ Download the latest release from [encounter/objdiff](https://github.com/encounte
 Select an object from the left sidebar to begin diffing. Changes to the project will rebuild automatically: changes to source files, headers, `configure.py`, `splits.txt` or `symbols.txt`.
 
 ![](docs/images/objdiff.png)
+
+Decompilation helpers
+=====================
+
+Run the build once before using these scripts. Both print their options with `--help`.
+
+`tools/decomp.py` runs [m2c](https://github.com/matt-kempster/m2c) on a function and prints a first C draft:
+
+```sh
+uv run tools/decomp.py fn_80001234
+```
+
+`tools/ghidra_dtk.py` loads the DOL and `symbols.txt` into a Ghidra project in `ghidra_project/`. It needs [Ghidra](https://github.com/NationalSecurityAgency/ghidra/releases) 12.0 or newer, with `GHIDRA_INSTALL_DIR` pointing at the install.
+
+```sh
+uv run tools/ghidra_dtk.py import
+uv run tools/ghidra_dtk.py decompile fn_80001234
+uv run tools/ghidra_dtk.py xrefs fn_80001234
+uv run tools/ghidra_dtk.py strings 'error'
+```
+
+With more than one game version, add `-v GAMEID` to either script or set `DTK_VERSION`. Each version gets its own Ghidra project. The commands that only read from Ghidra can run in parallel, so several people or agents can share one checkout.
+
+After `symbols.txt` changes, `uv run tools/ghidra_dtk.py sync` updates the names in Ghidra. `renames --apply` goes the other way and writes names changed in the Ghidra GUI back to `symbols.txt`.

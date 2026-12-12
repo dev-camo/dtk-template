@@ -10,6 +10,8 @@ Documentation
 
 - [Dependencies](docs/dependencies.md)
 - [Getting Started](docs/getting_started.md)
+- [m2c helper](docs/m2c.md)
+- [Ghidra helpers](docs/ghidra.md)
 - [Native compilers and mwcc-tools](docs/mwcc_tools.md)
 - [`symbols.txt`](docs/symbols.md)
 - [`splits.txt`](docs/splits.md)
@@ -33,6 +35,8 @@ References
 - [mweppc](https://github.com/doldecomp/mweppc) (Decompiled Metrowerks compilers, with native Linux builds)
 - [mwcc-tools](https://github.com/PrimeDecomp/mwcc-tools) (In-process compilers and compiler tracing)
 - [uv](https://docs.astral.sh/uv/) (Python environment and package manager)
+- [m2c](https://github.com/matt-kempster/m2c) (Assembly to C decompiler)
+- [PyGhidra](https://github.com/NationalSecurityAgency/ghidra/tree/master/Ghidra/Features/PyGhidra) (Python 3 API for Ghidra)
 
 Nearly all active GC/Wii decompilation projects use this structure, and will be useful
 for reference. A list of active GC/Wii projects can be found on [decomp.dev](https://decomp.dev).
