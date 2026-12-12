@@ -28,6 +28,7 @@ References
 - [decomp.dev](https://decomp.dev) (Decompilation progress hub and API)
 - [wibo](https://github.com/decompals/wibo) (Minimal Win32 wrapper for Linux)
 - [sjiswrap](https://github.com/encounter/sjiswrap) (UTF-8 to Shift JIS wrapper)
+- [uv](https://docs.astral.sh/uv/) (Python environment and package manager)
 
 Nearly all active GC/Wii decompilation projects use this structure, and will be useful
 for reference. A list of active GC/Wii projects can be found on [decomp.dev](https://decomp.dev).
@@ -35,7 +36,7 @@ for reference. A list of active GC/Wii projects can be found on [decomp.dev](htt
 Features
 --------
 
-- Few external dependencies: Just `python` for the generator and `ninja` for the build system. See [Dependencies](docs/dependencies.md).
+- One external dependency: [uv](https://docs.astral.sh/uv/) installs Python, `ninja` and the helper tools into a project-local `.venv`, at the versions pinned in `uv.lock`. See [Dependencies](docs/dependencies.md).
 - Simple configuration: Everything lives in `config.yml`, `symbols.txt`, and `splits.txt`.
 - Multi-version support: Separate configurations for each game version, and a `configure.py --version` flag to switch between them.
 - Feature-rich analyzer: Many time-consuming tasks are automated, allowing you to focus on the decompilation itself. See [Analyzer features](https://github.com/encounter/decomp-toolkit#analyzer-features).

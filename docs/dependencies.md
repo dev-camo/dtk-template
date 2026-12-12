@@ -1,24 +1,27 @@
 Dependencies
 ============
 
+The only tool to install by hand is [uv](https://docs.astral.sh/uv/). It creates the virtual environment in `.venv`, installs the Python packages listed in `pyproject.toml`, and downloads a Python interpreter if the system has no suitable one. `ninja` is one of those packages, so it needs no separate install.
+
 Windows
 --------
 
 On Windows, it's **highly recommended** to use native tooling. WSL or msys2 are **not** required.  
 When running under WSL, [objdiff](https://github.com/encounter/objdiff) is unable to get filesystem notifications for automatic rebuilds.
 
-- Install [Python](https://www.python.org/downloads/) and add it to `%PATH%`.
-  - Also available from the [Windows Store](https://apps.microsoft.com/store/detail/python-311/9NRWMJP3717K).
-- Download [ninja](https://github.com/ninja-build/ninja/releases) and add it to `%PATH%`.
-  - Quick install via pip: `pip install ninja`
+- Install [uv](https://docs.astral.sh/uv/getting-started/installation/):
+
+  ```sh
+  winget install --id=astral-sh.uv -e
+  ```
 
 macOS
 ------
 
-- Install [ninja](https://github.com/ninja-build/ninja/wiki/Pre-built-Ninja-packages):
+- Install [uv](https://docs.astral.sh/uv/getting-started/installation/):
 
   ```sh
-  brew install ninja
+  brew install uv
   ```
 
 [wibo](https://github.com/decompals/wibo), a minimal 32-bit Windows binary wrapper, will be automatically downloaded and used.
@@ -26,6 +29,32 @@ macOS
 Linux
 ------
 
-- Install [ninja](https://github.com/ninja-build/ninja/wiki/Pre-built-Ninja-packages).
+- Install [uv](https://docs.astral.sh/uv/getting-started/installation/) from your package manager, or with the standalone installer:
+
+  ```sh
+  curl -LsSf https://astral.sh/uv/install.sh | sh
+  ```
 
 [wibo](https://github.com/decompals/wibo), a minimal 32-bit Windows binary wrapper, will be automatically downloaded and used.
+
+Setting up the environment
+--------------------------
+
+From the project root:
+
+```sh
+uv sync
+```
+
+This installs the versions pinned in `uv.lock`. Run it again after pulling changes to `pyproject.toml` or `uv.lock`.
+
+Prefix commands with `uv run` to use the environment, as in `uv run configure.py` and `uv run ninja`. To skip the prefix, activate the environment once per shell with `source .venv/bin/activate` (`.venv\Scripts\activate` on Windows).
+
+`pyproject.toml` splits the packages into groups:
+
+| Group | Packages | Used for |
+| --- | --- | --- |
+| (default) | `ninja` | Configuring and building |
+| `dev` | `black`, `flake8` | Formatting and linting the Python scripts |
+
+`uv sync` installs both. `uv sync --no-default-groups` installs only what the build needs, which is what the [build workflow](github_actions.md) does.

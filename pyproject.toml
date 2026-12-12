@@ -1,0 +1,22 @@
+[project]
+name = "dtk-template"
+version = "0.0.0"
+description = "GameCube / Wii decompilation project built on decomp-toolkit"
+requires-python = ">=3.11"
+# Needed to configure and build. configure.py itself only uses the standard library.
+dependencies = [
+    "ninja>=1.11",
+]
+
+[dependency-groups]
+# Formatting and linting for the Python scripts.
+dev = [
+    "black>=24",
+    "flake8>=7",
+]
+
+[tool.uv]
+# This is a collection of scripts, not an installable package.
+package = false
+default-groups = ["dev"]
+

@@ -24,9 +24,11 @@ See [Dependencies](dependencies.md) first.
 
 7. Update `VERSIONS` in [`configure.py`](/configure.py) with the game ID.
 
-8. Run `python configure.py` to generate the initial `build.ninja`.
+8. Run `uv sync` to create the Python environment in `.venv`.
 
-9. Run `ninja` to perform initial analysis.
+9. Run `uv run configure.py` to generate the initial `build.ninja`.
+
+10. Run `uv run ninja` to perform initial analysis.
 
 If all goes well, the initial `symbols.txt` and `splits.txt` should be automatically generated. Though it's likely it won't build yet. See [Post-analysis](#post-analysis) for next steps.
 

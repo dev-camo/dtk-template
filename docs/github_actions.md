@@ -34,7 +34,9 @@ This repository will be used to build and store the CI build container.
 
 3. In `build.yml`, replace `GAMEID` with your game's ID. (Or list of IDs, for multi-version support.)
 
-4. Commit and push the changes to your repository.
+4. Commit and push the changes to your repository. Include `uv.lock`, because the workflow installs from it.
+
+The workflow runs `uv sync --locked --no-default-groups`, which installs `ninja` and skips the linters. The build container already has uv.
 
 If everything is set up correctly, the workflow will build all versions on every pull request and on every push to `main` or `master`.
 

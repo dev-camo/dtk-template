@@ -7,6 +7,9 @@ __pycache__
 .mypy_cache
 .cache/
 
+# uv environment (uv.lock is checked in)
+.venv/
+
 # Original files
 orig/*/*
 !orig/*/.gitkeep

@@ -60,12 +60,17 @@ jobs:
         key: ${{ runner.os }}-${{ matrix.version }}-${{ github.sha }}
         restore-keys: ${{ runner.os }}-${{ matrix.version }}-
 
+    # Install the locked build dependencies.
+    # The dev tools are not needed in CI.
+    - name: Set up Python environment
+      run: uv sync --locked --no-default-groups
+
     # Build the project
     - name: Build
       run: |
-        python configure.py --map --version ${{ matrix.version }} \
+        uv run --no-sync configure.py --map --version ${{ matrix.version }} \
             --binutils /binutils --compilers /compilers
-        ninja all_source progress build/${{ matrix.version }}/report.json
+        uv run --no-sync ninja all_source progress build/${{ matrix.version }}/report.json
 
     # Upload map files
     - name: Upload map
