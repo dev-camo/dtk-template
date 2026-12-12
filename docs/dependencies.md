@@ -35,7 +35,7 @@ Linux
   curl -LsSf https://astral.sh/uv/install.sh | sh
   ```
 
-[wibo](https://github.com/decompals/wibo), a minimal 32-bit Windows binary wrapper, will be automatically downloaded and used.
+The compilers are downloaded automatically. On x86 Linux, the versions that have a native or in-process build run that way, and the rest run through [wibo](https://github.com/decompals/wibo), a minimal 32-bit Windows binary wrapper. See [Native compilers and mwcc-tools](mwcc_tools.md).
 
 Setting up the environment
 --------------------------

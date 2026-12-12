@@ -10,6 +10,7 @@ Documentation
 
 - [Dependencies](docs/dependencies.md)
 - [Getting Started](docs/getting_started.md)
+- [Native compilers and mwcc-tools](docs/mwcc_tools.md)
 - [`symbols.txt`](docs/symbols.md)
 - [`splits.txt`](docs/splits.md)
 - [GitHub Actions](docs/github_actions.md)
@@ -28,6 +29,8 @@ References
 - [decomp.dev](https://decomp.dev) (Decompilation progress hub and API)
 - [wibo](https://github.com/decompals/wibo) (Minimal Win32 wrapper for Linux)
 - [sjiswrap](https://github.com/encounter/sjiswrap) (UTF-8 to Shift JIS wrapper)
+- [mweppc](https://github.com/doldecomp/mweppc) (Decompiled Metrowerks compilers, with native Linux builds)
+- [mwcc-tools](https://github.com/PrimeDecomp/mwcc-tools) (In-process compilers and compiler tracing)
 - [uv](https://docs.astral.sh/uv/) (Python environment and package manager)
 
 Nearly all active GC/Wii decompilation projects use this structure, and will be useful

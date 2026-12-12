@@ -40,7 +40,7 @@ Install [uv](https://docs.astral.sh/uv/getting-started/installation/). It sets u
 On Windows, it's **highly recommended** to use native tooling. WSL or msys2 are **not** required.  
 When running under WSL, [objdiff](#diffing) is unable to get filesystem notifications for automatic rebuilds.
 
-On macOS and Linux, [wibo](https://github.com/decompals/wibo), a minimal 32-bit Windows binary wrapper, will be automatically downloaded and used.
+On macOS and Linux, [wibo](https://github.com/decompals/wibo), a minimal 32-bit Windows binary wrapper, will be automatically downloaded and used. On x86 Linux, compiler versions with a native build run without it.
 
 Building
 ========
