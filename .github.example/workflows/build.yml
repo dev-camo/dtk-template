@@ -85,3 +85,22 @@ jobs:
       with:
         name: ${{ matrix.version }}_report
         path: build/${{ matrix.version }}/report.json
+
+    - name: Upload decompilation progress
+      if: github.event_name == 'push' && github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+      env:
+        DECOMP_TOKEN: ${{ secrets.DECOMP_TOKEN }}
+        VERSION: ${{ matrix.version }}
+      run: |
+        if [ -z "$DECOMP_TOKEN" ]; then
+          echo "Skipping progress upload because DECOMP_TOKEN is not set."
+          exit 0
+        fi
+
+        curl --fail-with-body --silent --show-error --retry 3 \
+          -H "Authorization: Bearer $DECOMP_TOKEN" \
+          -H "Origin: https://decomp.camo.dev" \
+          -F "report=@build/$VERSION/report.json" \
+          -F "commit=$GITHUB_SHA" \
+          -F "version=$VERSION" \
+          "https://decomp.camo.dev/api/v1/$GITHUB_REPOSITORY/reports"

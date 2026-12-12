@@ -9,7 +9,7 @@ To use them for your project, follow the setup instructions below.
 
 - [Build Repository](#build-repository)
 - [Workflow](#workflow)
-- [decomp.dev](#decompdev)
+- [Progress tracker](#progress-tracker)
 - [Lint workflow](#lint-workflow)
 - [When the workflows run](#when-the-workflows-run)
 
@@ -46,13 +46,11 @@ The workflow runs `uv sync --locked --no-default-groups`, which installs `ninja`
 
 If everything is set up correctly, the workflow will build all versions on every pull request and on every push to `main` or `master`.
 
-## decomp.dev
+## Progress tracker
 
-Once the build workflow is running on the main branch, you can add your game to <https://decomp.dev>.
+To publish progress to [decomp.camo.dev](https://decomp.camo.dev/admin), install the GitHub App on the game repository and add the project in Admin. Generate an upload token there and save it as `DECOMP_TOKEN` under **Settings → Secrets and variables → Actions** in the game repository. The build container needs `curl` 7.76 or newer.
 
-Visit <https://decomp.dev/manage/new>, select your GitHub repository and fill out the required fields.
-
-If you have questions or issues, try asking in the [GC/Wii Decompilation Discord](https://discord.gg/hKx3FJJgrV) #decomp.dev channel.
+On pushes to the default branch, each matrix job sends its `build/<version>/report.json` and commit SHA after saving the build artifacts. Pull requests, manual runs and projects without the secret skip the tracker upload. If an upload fails, the report artifact remains available for recovery.
 
 ## Lint workflow
 
